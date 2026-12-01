@@ -157,7 +157,6 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <footer class="wrap">
   <p><b>Education only, not tax, legal, investment, or insurance advice.</b> This tool explains general rules for 2026 and isn't advice for your situation. It doesn't recommend specific investments, insurance policies, or legal documents. Tax results depend on your full facts, and laws change. Talk with a qualified tax professional before acting on any strategy. Strategies marked "high scrutiny" draw extra IRS attention and need expert help.</p>
   <p>Sources: Internal Revenue Code, Treasury Regulations, IRS guidance, and federal court decisions, plus state tax agency sources. Research last checked <span id="verified"></span>.</p>
-  <p>&copy; <span id="yr"></span> Taxentric Solutions. Atlanta, Georgia.</p>
 </footer>
 
 <script>
@@ -610,7 +609,6 @@ function renderResults(){
   document.getElementById("print").onclick=()=>{app.querySelectorAll(".scard").forEach(c=>c.classList.add("open"));setTimeout(()=>{try{window.print();}catch(e){}},100);};
 }
 
-document.getElementById("yr").textContent = new Date().getFullYear();
 app.innerHTML = '<p class="empty">Loading strategies...</p>';
 fetch("data.json?v=20261201b").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("verified").textContent=DATA.verified;renderStep();})
   .catch(()=>{app.innerHTML='<p class="empty">Sorry, the strategies did not load. Please refresh the page.</p>';});
