@@ -22,13 +22,17 @@ html,body{margin:0;background:var(--bg-cream);color:var(--ink);font-family:Inter
 a{color:var(--red)}
 button{font:inherit;cursor:pointer}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
-header.top{background:var(--grad);color:#fff;padding:26px 0 30px}
-.brand{font-weight:800;letter-spacing:.2px;font-size:15px;opacity:.95}
-header h1{margin:10px 0 6px;font-size:clamp(26px,5vw,38px);line-height:1.15;font-weight:800}
-header p{margin:0;max-width:620px;font-size:17px;opacity:.95}
-.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 11px;border-radius:999px;font-size:13px;font-weight:600}
-main{padding:24px 0 120px}
+.hero{padding:3rem 0 1.25rem;text-align:center}
+.eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.18em;font-size:.95rem;font-weight:800;color:var(--orange);margin-bottom:.8rem}
+.hero h1{margin:0 0 .9rem;font-size:2.4rem;font-weight:800;line-height:1.2;color:#292524;text-wrap:balance}
+@media (min-width:768px){.hero h1{font-size:2.9rem}}
+@media (max-width:480px){.hero h1{font-size:2rem}}
+.grad-text{background:linear-gradient(90deg,var(--orange) 0%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:40rem;margin:0 auto;color:#78716C;font-size:1.2rem;line-height:1.6}
+@media (max-width:480px){.hero p{font-size:1.05rem}}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:1.25rem}
+.pill{background:#fff;border:1px solid #F2E4C5;color:#292524;padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
+main{padding:8px 0 120px}
 
 /* wizard */
 .progress{height:8px;background:#F6E6D2;border-radius:99px;overflow:hidden;margin:4px 0 6px}
@@ -141,8 +145,9 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <h1>The Tax Playbook</h1>
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Tax Savings</span>
+  <h1>The Tax <span class="grad-text">Playbook</span></h1>
   <p>Smart, legal ways to lower your taxes, explained in plain English. Answer a few questions and see which strategies could work for you.</p>
   <div class="pill-row"><span class="pill">Free</span><span class="pill">About 3 minutes</span><span class="pill">Backed by the tax code</span><span class="pill">Updated for 2026</span></div>
 </div></header>
