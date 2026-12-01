@@ -618,6 +618,7 @@ fetch("data.json?v=20261201b").then(r=>r.json()).then(d=>{DATA=d;document.getEle
 (function(){
 if(window.parent===window||location.hostname!=="referrals.taxentric.com")return;
 document.documentElement.classList.add("tx-embed");
+document.documentElement.style.overflow="hidden";document.body.style.display="flow-root";
 var last=0;
 function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(Math.abs(h-last)>1){last=h;parent.postMessage({tx:"height",h:h},"*")}}
 window.TXscroll=function(y){parent.postMessage({tx:"scroll",y:Math.max(0,y||0)},"*")};
