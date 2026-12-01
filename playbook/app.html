@@ -221,6 +221,9 @@ const QUESTIONS = [
 
 function toTop(y){y=y||0;if(window.TXscroll)TXscroll(y);else scrollTo({top:y,behavior:"smooth"});}
 function toEl(el){if(!el)return;if(window.TXscroll)TXscroll(Math.max(0,el.getBoundingClientRect().top+window.scrollY-120));else el.scrollIntoView({behavior:"smooth",block:"center"});}
+const PRINT_URL="https://referrals.taxentric.com/playbook/app.html?v=print";
+function lifeInputs(){const o={};["li_inc","li_yrs","li_debt","li_edu","li_fin","li_have","li_sav"].forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.value;});return o;}
+function openAllAndPrint(){app.querySelectorAll(".scard").forEach(c=>c.classList.add("open"));app.querySelectorAll("details").forEach(d=>d.open=true);setTimeout(()=>{try{window.print();}catch(e){}},300);}
 let answers = {};
 let step = 0;
 let filter = "all";
@@ -589,7 +592,7 @@ function renderResults(){
       <h2>${match.length} strategies could work for you</h2>
       <p>Tap any strategy to see how it works, what it could save, and the law behind it. "Possible fit" means it depends on details we didn't ask about.</p>
       ${stateBox}
-      <div class="tools"><button class="btn ghost small" id="redo">Change my answers</button><button class="btn ghost small" id="toEmail">Email me a copy</button><button class="btn ghost small" id="print">Print or save as PDF</button></div>
+      <div class="tools"><button class="btn ghost small" id="redo">Change my answers</button><button class="btn ghost small" id="toEmail">Email me a copy</button><a class="btn ghost small" id="print" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Print or save as PDF</a></div>
     </div>
     <div class="legend"><span><span class="badge green">Standard & safe</span> well-established</span><span><span class="badge yellow">Needs good records</span> IRS looks closely</span><span><span class="badge red">High scrutiny</span> expert help only</span></div>
     <div class="chips"><button class="chip ${filter==="all"?"on":""}" data-c="all">All (${match.length})</button>${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-c="${c}">${CATS[c].icon} ${CATS[c].label}</button>`).join("")}</div>
@@ -611,11 +614,21 @@ function renderResults(){
   document.getElementById("toEmail").onclick=()=>{toEl(document.getElementById("emailbox"));setTimeout(()=>document.getElementById("em").focus(),400);};
   document.getElementById("emSend").onclick=()=>sendResults(match,topN,book);
   document.getElementById("redo").onclick=()=>{step=0;filter="all";renderStep();toTop(0);};
-  document.getElementById("print").onclick=()=>{app.querySelectorAll(".scard").forEach(c=>c.classList.add("open"));setTimeout(()=>{try{window.print();}catch(e){}},100);};
+  const pr=document.getElementById("print");
+  pr.onclick=e=>{
+    if(window.top===window){e.preventDefault();openAllAndPrint();return;}
+    // Inside an embed, printing is blocked: open a full page in a new tab that prints itself
+    pr.href=PRINT_URL+"#print="+encodeURIComponent(btoa(JSON.stringify({a:answers,li:lifeInputs()})));
+  };
 }
 
 app.innerHTML = '<p class="empty">Loading strategies...</p>';
-fetch("data.json?v=20261201b").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("verified").textContent=DATA.verified;renderStep();})
+fetch("data.json?v=20261201b").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("verified").textContent=DATA.verified;
+  const m=location.hash.match(/^#print=(.+)$/);
+  if(m){try{const s=JSON.parse(atob(decodeURIComponent(m[1])));answers=s.a||{};step=999;renderResults();
+    Object.entries(s.li||{}).forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v;});if(typeof calcLife==="function")calcLife();
+    history.replaceState(null,"",location.pathname+location.search);setTimeout(openAllAndPrint,700);return;}catch(e){answers={};}}
+  renderStep();})
   .catch(()=>{app.innerHTML='<p class="empty">Sorry, the strategies did not load. Please refresh the page.</p>';});
 </script>
 <script>
