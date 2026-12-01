@@ -46,11 +46,11 @@
   .services h2{ font-size:2.4rem; font-weight:800; margin:0 0 .9rem; line-height:1.2; }
   @media (min-width:768px){ .services h2{ font-size:2.9rem; } }
   .services .sub{ max-width:40rem; margin:0 auto 1.5rem; color:var(--ink-muted); font-size:1.2rem; line-height:1.6; }
-  .points{ list-style:none; padding:0; margin:0 auto 2.75rem; display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; max-width:56rem; }
-  .points li{ display:flex; align-items:center; gap:.5rem; background:#fff; border:1px solid #F2E4C5; border-radius:9999px; padding:.6rem 1.1rem; font-size:1rem; color:var(--ink); line-height:1.35; text-align:left; }
-  .points li:before{ content:"\2713"; flex:0 0 22px; height:22px; border-radius:50%; background:linear-gradient(135deg,var(--orange),var(--red)); color:#fff; font-size:13px; font-weight:800; display:grid; place-items:center; }
-  .points b{ font-weight:700; }
-  @media (max-width:600px){ .points{ flex-direction:column; align-items:stretch; } .points li{ border-radius:14px; } }
+  .points{ list-style:none; padding:0; margin:0 auto 2.75rem; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; max-width:56rem; }
+  .points li{ display:flex; flex-direction:column; align-items:center; gap:.45rem; background:#fff; border:1px solid #F2E4C5; border-radius:16px; padding:1.1rem 1rem; font-size:.98rem; color:var(--ink-muted); line-height:1.45; text-align:center; }
+  .points li:before{ content:"\2713"; width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,var(--orange),var(--red)); color:#fff; font-size:15px; font-weight:800; display:grid; place-items:center; }
+  .points b{ display:block; font-weight:700; color:var(--ink); font-size:1.05rem; margin-bottom:.15rem; }
+  @media (max-width:640px){ .points{ grid-template-columns:1fr; gap:.6rem; } .points li{ flex-direction:row; text-align:left; align-items:flex-start; padding:.85rem 1rem; } .points li:before{ flex:0 0 26px; height:26px; width:26px; margin-top:2px; } }
 
   .grid{ display:grid; grid-template-columns:1fr; gap:1.25rem; text-align:left; }
   @media (min-width:640px){ .grid{ grid-template-columns:repeat(2,1fr); } }
@@ -103,14 +103,6 @@
   .title{ font-size:2.4rem; font-weight:800; margin:0 0 .9rem; line-height:1.2; text-wrap:balance; }
   @media (min-width:768px){ .title{ font-size:2.9rem; } }
   @media (max-width:480px){ .title{ font-size:2rem; } }
-  .help{ margin:3rem auto 0; max-width:760px; background:var(--card-white); border:1px solid var(--border-soft); border-radius:1rem; padding:1.75rem 1.5rem; text-align:center; }
-  .help h2{ font-size:1.5rem !important; margin:0 0 .4rem !important; }
-  .help p{ margin:0 0 1.2rem; color:var(--ink-muted); font-size:1.02rem; line-height:1.55; }
-  .btns{ display:flex; flex-wrap:wrap; gap:.75rem; justify-content:center; }
-  .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.5rem; border-radius:9999px; font-weight:700; text-decoration:none; font-size:1rem; }
-  .btn-main{ background:linear-gradient(90deg,var(--orange),var(--red)); color:#fff; }
-  .btn-alt{ border:2px solid var(--orange); color:#C2410C; background:#fff; }
-  .btn:focus-visible{ outline:3px solid var(--amber); outline-offset:2px; }
 </style>
 </head>
 <body>
@@ -121,9 +113,9 @@
     <h1 class="title">Everything we do, <span class="brand-gradient-text">in one place</span></h1>
     <p class="sub">Taxentric Solutions is a fully virtual tax and bookkeeping firm. We help individuals, families, business owners, and nonprofits file their taxes, keep their books, start a business, and deal with the IRS.</p>
     <ul class="points">
-      <li><span><b>See your price first.</b> No surprise bills.</span></li>
-      <li><span><b>Everything online.</b> Work with us from anywhere in the U.S.</span></li>
-      <li><span><b>Real people.</b> Questions get answered by our team, in plain English.</span></li>
+      <li><span><b>See your price first</b> No surprise bills.</span></li>
+      <li><span><b>Everything online</b> Work with us from anywhere in the U.S.</span></li>
+      <li><span><b>Real people</b> Questions get answered by our team, in plain English.</span></li>
     </ul>
 
     <div class="grid">
@@ -190,14 +182,6 @@
 
     </div>
 
-    <div class="help">
-      <h2>Not sure what you need?</h2>
-      <p>Book a free 30-minute call and we'll point you to the right service, or get your price in a couple of minutes.</p>
-      <div class="btns">
-        <a class="btn btn-main" href="https://calendly.com/taxentric-support/30min" target="_top">Book my free call</a>
-        <a class="btn btn-alt" href="https://taxentric.com/pricing" target="_top">Get a free estimate</a>
-      </div>
-    </div>
   </div>
 </section>
 
