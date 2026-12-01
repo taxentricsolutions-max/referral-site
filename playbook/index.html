@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wealth Playbook | Taxentric Solutions</title>
+<meta name="description" content="The tax strategies wealthy families use, explained in plain English. Free, about 3 minutes.">
+<link rel="icon" href="https://referrals.taxentric.com/favicon.ico" sizes="any">
+<style>
+  html,body{margin:0;background:#FFF9F0}
+  #tx-pb{display:block;width:100%;border:0;height:900px;background:#FFF9F0}
+</style>
+</head>
+<body>
+<iframe id="tx-pb" title="The Wealth Playbook" src="https://referrals.taxentric.com/playbook/app.html?v=20261201"></iframe>
+<script>
+(function(){
+  var f=document.getElementById("tx-pb");
+  /* Grow the GoDaddy embed box to fit, so there's no inner scrollbar */
+  function fitOuter(){try{var fr=window.frameElement;if(!fr)return;var h=Math.ceil(document.body.scrollHeight);fr.style.height=h+"px";fr.setAttribute("height",h);document.documentElement.style.overflow="hidden"}catch(e){}}
+  function pageScrollTo(y){
+    try{
+      var win=window.frameElement?window.parent:window;
+      var outerTop=window.frameElement?window.frameElement.getBoundingClientRect().top:0;
+      var top=outerTop+f.getBoundingClientRect().top+y;
+      var vh=win.innerHeight;
+      if(top<0||top>vh*0.7)win.scrollBy({top:top-90,behavior:"smooth"});
+    }catch(e){}
+  }
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://referrals.taxentric.com"||!e.data||e.source!==f.contentWindow)return;
+    if(e.data.tx==="height"){f.style.height=(e.data.h+8)+"px";fitOuter()}
+    if(e.data.tx==="scroll")pageScrollTo(e.data.y||0);
+  });
+  window.addEventListener("load",fitOuter);
+})();
+</script>
+</body>
+</html>

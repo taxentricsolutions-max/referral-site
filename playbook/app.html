@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wealth Playbook | Taxentric Solutions</title>
+<meta name="description" content="The Wealth Playbook: the tax strategies wealthy families use, explained in plain English. Free, about 3 minutes.">
+<link rel="icon" href="https://referrals.taxentric.com/favicon.ico" sizes="any">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-cream:#FFF9F0; --orange:#F97316; --red:#DC2626; --amber:#F59E0B;
+  --ink:#1F1A17; --muted:#6B5E55; --line:#EEDFCC; --card:#FFFFFF;
+  --green:#15803D; --green-bg:#E8F6EC; --yellow:#A16207; --yellow-bg:#FEF4D8; --redrisk:#B91C1C; --red-bg:#FDE8E8;
+  --grad:linear-gradient(135deg,var(--orange),var(--red));
+  --radius:14px; --shadow:0 2px 10px rgba(120,60,10,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg-cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.55}
+a{color:var(--red)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{background:var(--grad);color:#fff;padding:26px 0 30px}
+.brand{font-weight:800;letter-spacing:.2px;font-size:15px;opacity:.95}
+header h1{margin:10px 0 6px;font-size:clamp(26px,5vw,38px);line-height:1.15;font-weight:800}
+header p{margin:0;max-width:620px;font-size:17px;opacity:.95}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 11px;border-radius:999px;font-size:13px;font-weight:600}
+main{padding:24px 0 120px}
+
+/* wizard */
+.progress{height:8px;background:#F6E6D2;border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.progress>div{height:100%;background:var(--grad);width:0;transition:width .3s}
+.step-count{font-size:13px;color:var(--muted);font-weight:600}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:14px}
+.qcard h2{margin:0 0 4px;font-size:22px;line-height:1.25}
+.qcard .help{color:var(--muted);margin:0 0 16px;font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;font-weight:500;color:var(--ink);transition:border-color .15s,background .15s}
+.opt:hover{border-color:#F8B98A}
+.opt.sel{border-color:var(--orange);background:#FFF3E8}
+.opt .box{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #D9C4AE;display:grid;place-items:center}
+.opt.multi .box{border-radius:6px}
+.opt.sel .box{border-color:var(--orange);background:var(--orange)}
+.opt.sel .box:after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opt.multi.sel .box:after{width:10px;height:6px;border-radius:0;background:none;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.opt small{display:block;color:var(--muted);font-weight:400;font-size:13.5px;margin-top:2px}
+select.state{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);font:inherit;font-size:16px;background:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:16px}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(220,38,38,.25)}
+.btn.primary:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--muted);border:2px solid var(--line)}
+.btn.small{padding:9px 14px;font-size:14px}
+
+/* results */
+.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.summary h2{margin:0 0 6px;font-size:24px}
+.summary p{margin:0;color:var(--muted)}
+.state-box{margin-top:14px;background:#FFF3E8;border-left:4px solid var(--orange);border-radius:10px;padding:12px 14px;font-size:15px}
+.state-box b{display:block;margin-bottom:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:16px 0 4px;font-size:13.5px;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.section-title{margin:26px 0 8px;font-size:18px;font-weight:800}
+.section-title small{font-weight:500;color:var(--muted);font-size:14px;margin-left:6px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+.shead{display:block;width:100%;text-align:left;background:none;border:0;padding:16px 18px;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center}
+.cat{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.badge.green{background:var(--green-bg);color:var(--green)}
+.badge.yellow{background:var(--yellow-bg);color:var(--yellow)}
+.badge.red{background:var(--red-bg);color:var(--redrisk)}
+.badge.fit{background:#F3ECFF;color:#6D28D9}
+.shead h3{margin:2px 0 4px;font-size:18px;line-height:1.3}
+.shead p{margin:0;color:var(--muted);font-size:15px}
+.more{display:inline-block;margin-top:8px;font-weight:700;color:var(--red);font-size:14px}
+.sbody{display:none;padding:0 18px 18px;border-top:1px solid var(--line)}
+.scard.open .sbody{display:block}
+.sbody h4{margin:18px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.sbody ol,.sbody ul{margin:0;padding-left:20px}
+.sbody li{margin:4px 0}
+.example{background:#FFF9F0;border:1px dashed #F2C9A0;border-radius:10px;padding:12px 14px;font-size:15px}
+.kv{width:100%;border-collapse:collapse;font-size:14.5px}
+.kv td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.kv td:last-child{font-weight:600;text-align:right;white-space:normal}
+.risk-note{border-radius:10px;padding:12px 14px;font-size:15px}
+.risk-note.green{background:var(--green-bg)} .risk-note.yellow{background:var(--yellow-bg)} .risk-note.red{background:var(--red-bg)}
+details.law{margin-top:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}
+details.law summary{font-weight:700;cursor:pointer}
+.src{margin:10px 0;font-size:14.5px}
+.src .t{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:#F4EADF;color:var(--muted);border-radius:5px;padding:2px 6px;margin-right:6px}
+.src .tech{color:var(--muted);font-size:13.5px;margin-top:8px}
+.instate{background:#F1F7FF;border-left:4px solid #3B82F6;border-radius:10px;padding:10px 14px;font-size:15px}
+.flag{background:#fff;border:1px solid #F5C2C2;border-left:5px solid var(--red);border-radius:12px;margin:10px 0}
+details.flag>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:700;font-size:16px}
+details.flag>summary::-webkit-details-marker{display:none}
+details.flag>summary:after{content:"+";font-size:22px;color:var(--red);line-height:1}
+details.flag[open]>summary:after{content:"\2212"}
+.flag-body{padding:0 16px 14px}
+.emailbox{background:var(--card);border:2px solid #F2C9A0;border-radius:var(--radius);padding:20px;margin-top:26px;box-shadow:var(--shadow)}
+.emailbox h2{margin:0 0 4px;font-size:20px}.emailbox p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.emrow{display:flex;gap:10px;flex-wrap:wrap}.emrow input{flex:1 1 220px;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;min-height:48px}
+.emrow input:focus{outline:none;border-color:var(--orange)}
+.emmsg{margin-top:10px;font-size:14.5px;font-weight:600}.emmsg.ok{color:var(--green)}.emmsg.err{color:var(--redrisk)}
+.flag h3{margin:0 0 4px;font-size:16.5px}
+.flag p{margin:4px 0;font-size:15px}
+.flag .claim{color:var(--muted)}
+.cta-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,249,240,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 0;z-index:5}
+.cta-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cta-bar span{font-size:14px;color:var(--muted);font-weight:600}
+.cta-big{background:var(--grad);color:#fff;border-radius:var(--radius);padding:24px;margin-top:30px;text-align:center}
+.cta-big h2{margin:0 0 6px}
+.cta-big p{margin:0 auto 16px;max-width:540px;opacity:.95}
+.cta-big a{display:inline-block;background:#fff;color:var(--red);font-weight:800;text-decoration:none;border-radius:12px;padding:14px 22px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:20px 0 30px}
+.empty{color:var(--muted);font-style:italic}
+.kit{border-color:#F2C9A0}
+.kit .shead{background:linear-gradient(180deg,#FFF3E8,#fff)}
+.kit-steps li{margin:8px 0}
+.links{list-style:none;padding-left:0!important}.links li{margin:6px 0}
+.kit-note{font-size:13.5px;color:var(--muted)}
+.pill-warn{display:inline-block;font-size:11.5px;font-weight:700;background:var(--yellow-bg);color:var(--yellow);border-radius:999px;padding:1px 8px;margin-left:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.calc input{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;color:var(--ink);min-height:44px}
+.calc input:focus{outline:none;border-color:var(--orange)}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.calc-out div{background:#FFF3E8;border-radius:10px;padding:12px}
+.calc-out span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.calc-out b{font-size:22px}
+.recs>li{margin:8px 0}
+
+@media (max-width:560px){.cta-bar span{display:none}.cta-bar .btn{width:100%}}
+@media print{.cta-bar,.chips,.tools,header .pill-row,.nav{display:none!important}.sbody{display:block!important}.scard{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>The Wealth Playbook</h1>
+  <p>The tax moves wealthy families and business owners use every year, explained in plain English. Answer a few questions and see which ones could work for you.</p>
+  <div class="pill-row"><span class="pill">Free</span><span class="pill">About 3 minutes</span><span class="pill">Backed by the tax code</span><span class="pill">Updated for 2026</span></div>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<div class="cta-bar" id="ctabar" hidden><div class="wrap">
+  <span id="ctatext">Want help putting these to work?</span>
+  <a class="btn primary" id="ctabtn" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Book a free 30-minute call</a>
+</div></div>
+
+<footer class="wrap">
+  <p><b>Education only, not tax, legal, investment, or insurance advice.</b> This tool explains general rules for 2026 and isn't advice for your situation. It doesn't recommend specific investments, insurance policies, or legal documents. Tax results depend on your full facts, and laws change. Talk with a qualified tax professional before acting on any strategy. Strategies marked "high scrutiny" draw extra IRS attention and need expert help.</p>
+  <p>Sources: Internal Revenue Code, Treasury Regulations, IRS guidance, and federal court decisions, plus state tax agency sources. Research last checked <span id="verified"></span>.</p>
+  <p>&copy; <span id="yr"></span> Taxentric Solutions. Atlanta, Georgia.</p>
+</footer>
+
+<script>
+let DATA = null;
+const BOOK_URL = "https://calendly.com/taxentric-support/30min";
+
+const CATS = {
+  "business":{label:"Business owners",icon:"💼"},
+  "retirement-health":{label:"Retirement & health",icon:"🏦"},
+  "real-estate":{label:"Real estate",icon:"🏠"},
+  "investing-timing":{label:"Investing & timing",icon:"📈"},
+  "charitable":{label:"Giving",icon:"🤝"},
+  "family-estate":{label:"Family & legacy",icon:"👨‍👩‍👧"}
+};
+const RISK = {
+  green:{label:"Standard & safe",cls:"green",note:"Well-established. The IRS expects people to use this."},
+  yellow:{label:"Needs good records",cls:"yellow",note:"Fully legal, but the IRS checks it closely. Paperwork and setup matter."},
+  red:{label:"High scrutiny",cls:"red",note:"Legal when done exactly right, but often challenged by the IRS. Only with expert help."}
+};
+const TYPE_LABEL = {statute:"Law",regulation:"Regulation",case:"Court case",irs_guidance:"IRS guidance"};
+
+// ---- Questions ----
+const AGE = [["Under 30",18,29],["30 to 44",30,44],["45 to 54",45,54],["55 to 59",55,59],["60 to 69",60,69],["70 or older",70,110]];
+const INCOME = [["Under $50,000",0,49999],["$50,000 to $100,000",50000,100000],["$100,000 to $150,000",100000,150000],["$150,000 to $250,000",150000,250000],["$250,000 to $500,000",250000,500000],["Over $500,000",500000,1e12]];
+const PROFIT = [["Under $10,000",0,9999],["$10,000 to $50,000",10000,50000],["$50,000 to $100,000",50000,100000],["$100,000 to $250,000",100000,250000],["Over $250,000",250000,1e12],["Not sure yet",null,null]];
+
+const QUESTIONS = [
+  {id:"state",type:"state",title:"Where do you live?",help:"State rules can change how much a strategy saves you."},
+  {id:"age",type:"one",title:"How old are you?",help:"Some strategies only open up at certain ages.",opts:AGE.map((a,i)=>({v:i,l:a[0]}))},
+  {id:"income",type:"one",title:"About how much does your household earn in a year?",help:"Before taxes. Include wages, business profit, and investment income. A rough guess is fine.",opts:INCOME.map((a,i)=>({v:i,l:a[0]}))},
+  {id:"biz",type:"one",title:"Do you own a business or work for yourself?",help:"This includes side gigs, freelancing, and 1099 work.",opts:[{v:"yes",l:"Yes"},{v:"soon",l:"Not yet, but I'm planning to start one"},{v:"no",l:"No"}]},
+  {id:"entity",type:"one",title:"How is your business set up?",help:"Not sure? That's okay, pick \"Not sure.\"",when:a=>a.biz==="yes",opts:[
+    {v:"sole_prop",l:"Just me, no LLC",s:"Sole proprietor or 1099 contractor"},
+    {v:"llc_single",l:"An LLC that only I own"},
+    {v:"partnership",l:"An LLC or partnership with partners"},
+    {v:"s_corp",l:"An S corporation",s:"Or an LLC that elected S corp taxes"},
+    {v:"c_corp",l:"A C corporation"},
+    {v:"unsure",l:"Not sure"}]},
+  {id:"profit",type:"one",title:"About how much profit does the business make in a year?",help:"Profit means what's left after business expenses.",when:a=>a.biz==="yes",opts:PROFIT.map((a,i)=>({v:i,l:a[0]}))},
+  {id:"kids",type:"one",title:"Do you have children?",opts:[{v:"minor",l:"Yes, at least one under 18"},{v:"adult",l:"Yes, all are 18 or older"},{v:"no",l:"No"}]},
+  {id:"property",type:"multi",title:"Which of these do you own?",help:"Pick all that apply.",opts:[
+    {v:"home",l:"The home I live in"},
+    {v:"rental",l:"A rental or investment property",s:"Including a vacation rental or Airbnb"},
+    {v:"rental_soon",l:"I'm planning to buy a rental property"},
+    {v:"none",l:"None of these",x:true}]},
+  {id:"money",type:"multi",title:"Which of these do you have?",help:"Pick all that apply.",opts:[
+    {v:"invest",l:"Investments outside retirement accounts",s:"Stocks, funds, or crypto in a regular account"},
+    {v:"ira",l:"An IRA or old 401(k)"},
+    {v:"k401",l:"A 401(k) or 403(b) at work"},
+    {v:"hdhp",l:"A high-deductible or bronze health plan",s:"Plans that can pair with a Health Savings Account (HSA)"},
+    {v:"hdhp_unsure",l:"Not sure what kind of health plan I have"},
+    {v:"none",l:"None of these",x:true}]},
+  {id:"charity",type:"one",title:"Do you give to charity or your place of worship?",opts:[{v:"yes",l:"Yes, regularly"},{v:"some",l:"Sometimes"},{v:"no",l:"Not really"}]},
+  {id:"sell",type:"one",title:"Are you planning to sell something big in the next few years?",help:"Like a business, a property, or investments that have grown a lot.",opts:[{v:"yes",l:"Yes"},{v:"maybe",l:"Maybe"},{v:"no",l:"No"}]},
+  {id:"legacy",type:"one",title:"Is leaving money to your family a priority for you?",help:"Passing on wealth, helping kids or grandkids, or planning your estate.",opts:[{v:"yes",l:"Yes"},{v:"some",l:"Somewhat"},{v:"no",l:"Not right now"}]}
+];
+
+function toTop(y){y=y||0;if(window.TXscroll)TXscroll(y);else scrollTo({top:y,behavior:"smooth"});}
+function toEl(el){if(!el)return;if(window.TXscroll)TXscroll(Math.max(0,el.getBoundingClientRect().top+window.scrollY-120));else el.scrollIntoView({behavior:"smooth",block:"center"});}
+let answers = {};
+let step = 0;
+let filter = "all";
+const app = document.getElementById("app");
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const visibleQs = () => QUESTIONS.filter(q=>!q.when||q.when(answers));
+
+function renderStep(){
+  document.getElementById("ctabar").hidden = true;
+  const qs = visibleQs();
+  if(step>=qs.length){ return renderResults(); }
+  const q = qs[step];
+  const pct = Math.round(step/qs.length*100);
+  let body = "";
+  if(q.type==="state"){
+    const states = Object.entries(DATA.states).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+    body = `<select class="state" id="stateSel"><option value="">Choose your state</option>${states.map(([k,v])=>`<option value="${k}" ${answers.state===k?"selected":""}>${esc(v.name)}</option>`).join("")}<option value="none" ${answers.state==="none"?"selected":""}>I live outside the U.S.</option></select>`;
+  } else {
+    const cur = answers[q.id];
+    body = `<div class="opts">${q.opts.map(o=>{
+      const sel = q.type==="multi" ? (cur||[]).includes(o.v) : cur===o.v;
+      return `<button class="opt ${q.type==="multi"?"multi":""} ${sel?"sel":""}" data-v="${o.v}"><span class="box"></span><span>${esc(o.l)}${o.s?`<small>${esc(o.s)}</small>`:""}</span></button>`;
+    }).join("")}</div>`;
+  }
+  const ok = q.type==="multi" ? (answers[q.id]||[]).length>0 : answers[q.id]!==undefined && answers[q.id]!=="";
+  app.innerHTML = `
+    <div class="step-count">Question ${step+1} of ${qs.length}</div>
+    <div class="progress"><div style="width:${pct}%"></div></div>
+    <div class="qcard">
+      <h2>${esc(q.title)}</h2>${q.help?`<p class="help">${esc(q.help)}</p>`:"<p class='help'></p>"}
+      ${body}
+      <div class="nav">
+        <button class="btn ghost" id="back" ${step===0?"style='visibility:hidden'":""}>Back</button>
+        <button class="btn primary" id="next" ${ok?"":"disabled"}>${step===qs.length-1?"See my strategies":"Next"}</button>
+      </div>
+    </div>`;
+  if(q.type==="state"){
+    document.getElementById("stateSel").onchange = e=>{answers.state=e.target.value; document.getElementById("next").disabled=!e.target.value;};
+  } else {
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const v = isNaN(+b.dataset.v)||b.dataset.v==="" ? b.dataset.v : +b.dataset.v;
+      if(q.type==="multi"){
+        let cur = answers[q.id]||[];
+        const opt = q.opts.find(o=>String(o.v)===String(v));
+        if(opt.x) cur = cur.includes(v)?[]:[v];
+        else { cur = cur.filter(x=>!q.opts.find(o=>o.v===x&&o.x)); cur = cur.includes(v)?cur.filter(x=>x!==v):[...cur,v]; }
+        answers[q.id]=cur; renderStep();
+      } else { answers[q.id]=v; renderStep(); setTimeout(()=>{step++;renderStep();toTop(0);},160); }
+    });
+  }
+  document.getElementById("next").onclick=()=>{step++;renderStep();toTop(0);};
+  document.getElementById("back").onclick=()=>{step=Math.max(0,step-1);renderStep();};
+}
+
+// ---- Matching: each criterion returns 1 (yes), 0.5 (maybe), 0 (no) ----
+function profile(){
+  const a = answers, has = (k,v)=>(a[k]||[]).includes(v);
+  const age = AGE[a.age]||[0,0,110], inc = INCOME[a.income]||[0,0,1e12];
+  const prof = a.biz==="yes" ? PROFIT[a.profit] : null;
+  return {
+    has_business: a.biz==="yes"?1:a.biz==="soon"?.5:0,
+    entity: a.biz==="yes"?a.entity:"unsure",
+    profit: prof&&prof[1]!==null?[prof[1],prof[2]]:null,
+    has_rental: has("property","rental")?1:has("property","rental_soon")?.5:0,
+    owns_home: has("property","home")?1:0,
+    has_kids: a.kids==="no"?0:1, kids_under_18: a.kids==="minor"?1:0,
+    age:[age[1],age[2]], income:[inc[1],inc[2]],
+    has_investments: (has("money","invest")||has("money","ira"))?1:0,
+    has_employer_401k: has("money","k401")?1:0,
+    has_high_deductible_health_plan: has("money","hdhp")?1:has("money","hdhp_unsure")?.5:0,
+    gives_to_charity: a.charity==="yes"?1:a.charity==="some"?.5:0,
+    plans_to_sell_asset: a.sell==="yes"?1:a.sell==="maybe"?.5:0,
+    estate_concern: a.legacy==="yes"?1:a.legacy==="some"?.5:0
+  };
+}
+function score(s,p){
+  const c = (s.who_it_fits&&s.who_it_fits.criteria)||{};
+  let sc = 1, why=[];
+  for(const [k,v] of Object.entries(c)){
+    let r = 1;
+    if(k==="entity_types"){ r = p.entity==="unsure"?1:(v.includes(p.entity)?1:0); }
+    else if(k==="min_net_business_profit"){ r = !p.profit?.5:(p.profit[1]>=v?1:0); }
+    else if(k==="min_income"){ r = p.income[1]>=v?1:0; }
+    else if(k==="max_income"){ r = p.income[0]<=v?1:0; }
+    else if(k==="age_min"){ r = p.age[1]>=v?1:0; }
+    else if(typeof v==="boolean"){ const have = p[k]; if(have===undefined) continue; r = v ? have : (have===1?0:1); }
+    sc = Math.min(sc,r);
+    if(sc===0) break;
+  }
+  return sc;
+}
+
+function stateNote(s){
+  if(!answers.state||answers.state==="none") return "";
+  const st = DATA.states[answers.state]; if(!st) return "";
+  const map = DATA.stateMap[s.id]||[];
+  const notes = [];
+  if(st.income_tax && st.income_tax.has_tax===false && s.category!=="family-estate") notes.push(`${st.name} has no state income tax on wages, so this strategy saves you federal tax only.`);
+  for(const f of map){
+    const v = st[f]; if(!v) continue;
+    const txt = typeof v==="string"?v:v.plain; if(txt) notes.push(txt);
+  }
+  return [...new Set(notes)].slice(0,3).map(n=>`<p style="margin:4px 0">${esc(n)}</p>`).join("");
+}
+
+function card(s,fit){
+  const r = RISK[s.risk_level]||RISK.yellow, cat = CATS[s.category]||{label:s.category,icon:""};
+  const sn = stateNote(s);
+  const st = answers.state&&DATA.states[answers.state];
+  return `<article class="scard" id="s-${s.id}">
+    <button class="shead" aria-expanded="false">
+      <div class="meta"><span class="cat">${cat.icon} ${esc(cat.label)}</span><span class="badge ${r.cls}">${r.label}</span>${fit===.5?'<span class="badge fit">Possible fit</span>':""}</div>
+      <h3>${esc(s.name)}</h3><p>${esc(s.one_liner)}</p><span class="more">Show me how ›</span>
+    </button>
+    <div class="sbody">
+      <h4>How it works</h4><ol>${(s.how_it_works||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+      ${s.wealthy_practice?`<h4>How the wealthy use it</h4><p>${esc(s.wealthy_practice)}</p>`:""}
+      <h4>Who it's for</h4><p>${esc(s.who_it_fits&&s.who_it_fits.plain)}</p>
+      <h4>What it could save</h4><p>${esc(s.savings_estimate&&s.savings_estimate.plain)}</p>
+      ${s.savings_estimate&&s.savings_estimate.example?`<div class="example"><b>Example:</b> ${esc(s.savings_estimate.example)}</div>`:""}
+      ${(s.key_numbers_2026||[]).length?`<h4>Key 2026 numbers</h4><table class="kv">${s.key_numbers_2026.slice(0,8).map(k=>`<tr><td>${esc(k.item)}</td><td>${esc(k.value)}</td></tr>`).join("")}</table>`:""}
+      <h4>How risky is it?</h4><div class="risk-note ${r.cls}"><b>${r.label}.</b> ${r.note} ${esc(s.risk_notes)}</div>
+      ${(s.must_do||[]).length?`<h4>What you have to do</h4><ul>${s.must_do.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${(s.common_mistakes||[]).length?`<h4>Common mistakes</h4><ul>${s.common_mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${sn?`<h4>In ${esc(st.name)}</h4><div class="instate">${sn}</div>`:""}
+      <details class="law"><summary>See the law behind it</summary>
+        ${(s.legal_sources||[]).map(l=>`<div class="src"><span class="t">${TYPE_LABEL[l.type]||esc(l.type)}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.cite)}</a>`:esc(l.cite)}<div>${esc(l.plain)}</div></div>`).join("")}
+        ${s.technical_name?`<div class="src tech">Technical name: ${esc(s.technical_name)}</div>`:""}
+      </details>
+    </div></article>`;
+}
+
+// ---------- Action Kits ----------
+const KIT_LINKS = {
+  gaPOA:{l:"Georgia Statutory Power of Attorney form and instructions (Georgia Division of Aging Services)",u:"https://aging.georgia.gov/document/document/statutory-power-attorney2017pdf/download"},
+  gaAD:{l:"Georgia Advance Directive for Health Care (Georgia Division of Aging Services)",u:"https://aging.georgia.gov/get-advance-directives"},
+  gaLegal:{l:"Georgia Legal Services Program (free civil legal help outside metro Atlanta)",u:"https://www.glsp.org/"},
+  atlLegal:{l:"Atlanta Legal Aid Society (metro Atlanta)",u:"https://atlantalegalaid.org/"},
+  lawhelp:{l:"LawHelp.org: find free legal aid in your state",u:"https://www.lawhelp.org/"},
+  napfa:{l:"NAPFA: fee-only financial planners",u:"https://www.napfa.org/"},
+  garrett:{l:"Garrett Planning Network: hourly, fee-only planners",u:"https://www.garrettplanningnetwork.com/"},
+  xypn:{l:"XY Planning Network: flat-fee planners",u:"https://www.xyplanningnetwork.com/"},
+  cfp:{l:"Let's Make a Plan: CFP Board's planner search",u:"https://www.letsmakeaplan.org/"},
+  iapd:{l:"SEC adviser search: check any adviser's record",u:"https://adviserinfo.sec.gov/"},
+  brokercheck:{l:"FINRA BrokerCheck: check any broker's record",u:"https://brokercheck.finra.org/"}
+};
+const link = k => `<a href="${KIT_LINKS[k].u}" target="_blank" rel="noopener">${KIT_LINKS[k].l}</a>`;
+const money = n => "$"+Math.round(n).toLocaleString("en-US");
+
+// Records the IRS expects for each strategy (education: what to keep, not legal drafting)
+const RECORDS = {
+  "s-corp-reasonable-salary":["A written reasonable-salary memo comparing your pay to similar jobs","Payroll run through a payroll service, with W-2 and quarterly payroll filings"],
+  "accountable-plan":["A written accountable plan policy adopted by the business","Expense reports with receipts, submitted within 60 days"],
+  "home-office-deduction":["Measurements or a floor plan of the office space","Photos showing the space is used only for business"],
+  "equipment-vehicle-write-offs":["Purchase invoices and placed-in-service dates","A mileage log for any vehicle (date, miles, business purpose)"],
+  "hire-your-kids":["A written job description and pay rate that fits the work","Timesheets, payroll records, and a W-2 for each child","Pay deposited to an account in the child's name"],
+  "augusta-rule-home-rental":["A written rental agreement between you and the business","Proof of fair local rent (quotes from nearby venues)","Meeting agendas, attendees, and minutes for each rental day","An invoice and payment from the business account"],
+  "pass-through-entity-tax":["The state PTET election, filed on time","Records of PTET payments made by the business"],
+  "short-term-rental-loss":["A log of every hour you work on the rental, with dates and tasks","Booking records showing the average guest stay"],
+  "real-estate-professional-status":["A detailed hour log (750+ hours) kept as you go, not rebuilt later","The election to group your rentals, if you make it"],
+  "cost-segregation-bonus-depreciation":["The engineering-based cost segregation study","Depreciation schedules and Form 3115 if catching up"],
+  "like-kind-exchange-1031":["The qualified intermediary agreement","Written property identification within 45 days","Closing statements for both sales"],
+  "home-sale-exclusion-121":["Purchase and sale closing statements","Receipts for improvements that raise your basis"],
+  "hsa-triple-tax-free":["Receipts for every medical expense you plan to reimburse later","Form 8889 each year"],
+  "backdoor-roth-ira":["Form 8606 for each year you contribute or convert","Year-end statements for all your IRAs"],
+  "roth-conversion-low-income-year":["Conversion confirmation and Form 1099-R","Form 8606"],
+  "donate-appreciated-stock":["The charity's written acknowledgment","Records of the shares' purchase date and cost"],
+  "donor-advised-fund-bunching":["The fund sponsor's contribution acknowledgment letter"],
+  "qualified-charitable-distribution":["Confirmation the IRA paid the charity directly","The charity's written acknowledgment"],
+  "annual-exclusion-and-lifetime-gifting":["A record of each gift (date, amount, who)","Form 709 for any year a gift to one person passes the annual limit"],
+  "529-superfunding-and-roth-rollover":["Form 709 with the five-year election if you superfund","Records of withdrawals and the expenses they paid"],
+  "trump-accounts-for-children":["Form 4547 to elect the account and the $1,000 deposit","Records of contributions from each source"],
+  "opportunity-zone-investing":["Form 8949 deferral election and Form 8997 each year","Proof the investment was made within 180 days"],
+  "tax-loss-harvesting":["Trade confirmations showing no repurchase within 30 days"],
+  "zero-percent-gain-harvesting":["Trade confirmations and a projection of your taxable income for the year"]
+};
+
+function kitInvest(p, matchIds){
+  const a = answers, inc = p.income, older50 = p.age[1]>=50, older55 = p.age[1]>=55;
+  const steps = [];
+  steps.push(["Build an emergency fund","Keep 3 to 6 months of expenses in a high-yield savings account before investing. This keeps a surprise bill from forcing you to sell investments or borrow."]);
+  if(p.has_employer_401k) steps.push(["Get the full 401(k) match","Put in at least enough to get every dollar your employer matches. A match is an instant return you can't get anywhere else."]);
+  if(p.has_high_deductible_health_plan) steps.push(["Fill your Health Savings Account","2026 limit: $4,400 for just you, $8,750 for family"+(older55?", plus $1,000 more if you're 55 or older":"")+". Invest it, and pay small medical bills out of pocket if you can. Keep the receipts."]);
+  if(inc[1]>=150000) steps.push(["Roth IRA (or the backdoor)","2026 limit: $7,500"+(older50?", plus $1,100 if you're 50 or older":"")+". If your income is over $153,000 single or $242,000 married, use the backdoor Roth instead of contributing directly."]);
+  else steps.push(["Open a Roth IRA","2026 limit: $7,500"+(older50?", plus $1,100 if you're 50 or older":"")+". Money grows tax-free and comes out tax-free in retirement."]);
+  if(p.has_business>=1) steps.push(["Solo 401(k) or other business plan","As a business owner you can put in up to $72,000 total for 2026, counting both your employee and employer amounts. It's one of the biggest deductions available to small business owners."+(p.has_employer_401k?" Note: the $24,500 employee part is one limit shared across your work 401(k) and your Solo 401(k).":"")]);
+  if(p.has_employer_401k) steps.push(["Go back and max the 401(k)","2026 limit: $24,500"+(older50?", plus $8,000 if you're 50 or older ($11,250 at ages 60 to 63)":"")+"."]);
+  if(p.has_kids){
+    const st = a.state&&DATA.states[a.state];
+    const n529 = st&&st.plan_529&&st.plan_529.plain ? " In "+st.name+": "+st.plan_529.plain : "";
+    steps.push(["Save for your kids","Use a 529 plan for school costs."+n529+(p.kids_under_18?" Also open a Trump account for each child under 18 to claim the $1,000 deposit for kids born 2025 to 2028.":"")]);
+  }
+  steps.push(["Invest the rest in a regular brokerage account","Use broad, low-cost index funds. Harvest losses when the market dips to lower your taxes."]);
+  return `
+    <p>Most people don't need a broker. They need the right accounts, in the right order, holding the right things. Here's the order that fits your answers:</p>
+    <ol class="kit-steps">${steps.map(s=>`<li><b>${esc(s[0])}.</b> ${esc(s[1])}</li>`).join("")}</ol>
+    <h4>Where to hold what</h4>
+    <table class="kv"><tr><td>Roth accounts (tax-free forever)</td><td>Your highest-growth investments, like stock index funds</td></tr>
+    <tr><td>401(k) and traditional IRA (taxed later)</td><td>Bonds and other income-producing funds</td></tr>
+    <tr><td>Regular brokerage (taxed yearly)</td><td>Broad stock index funds, which throw off little taxable income</td></tr>
+    <tr><td>HSA (tax-free for medical)</td><td>Long-term growth, if you pay today's bills out of pocket</td></tr></table>
+    <h4>Check what you're paying</h4>
+    <ul><li>Look up each fund's "expense ratio." Many broad index funds charge well under 0.20% a year.</li>
+    <li>A 1% yearly advisory fee on $500,000 is $5,000 every year. Over decades that can cost hundreds of thousands in lost growth.</li>
+    <li>Ask any adviser: "Are you a fiduciary all the time? How are you paid? Do you earn commissions?"</li></ul>
+    <h4>Want a second opinion without the 1% fee?</h4>
+    <p>Advice-only and hourly planners give advice without taking over your money. Many charge by the hour or a flat fee.</p>
+    <ul class="links"><li>${link("garrett")}</li><li>${link("xypn")}</li><li>${link("napfa")}</li><li>${link("cfp")}</li><li>${link("iapd")}</li><li>${link("brokercheck")}</li></ul>
+    <p class="kit-note">This is general education about account types and tax treatment, not a recommendation to buy or sell any specific investment.</p>`;
+}
+
+function kitInsurance(p){
+  const inc = Math.round((p.income[0]+Math.min(p.income[1],600000))/2/1000)*1000;
+  const v = (id,val)=>`<input type="number" inputmode="numeric" min="0" id="${id}" value="${val}">`;
+  const extras = [];
+  extras.push("<b>Disability insurance:</b> your ability to earn is usually your biggest asset. Coverage often replaces about 60% of income. Check what your job provides.");
+  if(p.has_rental) extras.push("<b>Rental property:</b> a landlord policy, not a homeowner policy. Short-term rentals often need special coverage.");
+  if(p.has_rental||p.income[0]>=150000) extras.push("<b>Umbrella policy:</b> extra liability coverage above home and auto, usually low cost per $1 million.");
+  if(p.has_business>=1) extras.push("<b>Business coverage:</b> general liability, professional liability, and if you have partners, life insurance to fund a buy-sell agreement.");
+  if(p.age[1]>=50) extras.push("<b>Long-term care:</b> start comparing options in your 50s, when it's easier to qualify.");
+  return `
+    <p>Figure out what you need before anyone sells you anything. Then bring this summary to your agent and let them quote it.</p>
+    <h4>Life insurance: how much do you need?</h4>
+    <div class="calc">
+      <label>Yearly income to replace ${v("li_inc",inc)}</label>
+      <label>Years your family would need it ${v("li_yrs",p.kids_under_18?10:5)}</label>
+      <label>Mortgage and other debts ${v("li_debt",p.owns_home?200000:0)}</label>
+      <label>College costs for all kids ${v("li_edu",p.has_kids&&p.kids_under_18?100000:0)}</label>
+      <label>Final expenses ${v("li_fin",15000)}</label>
+      <label>Coverage you already have (work + personal) ${v("li_have",0)}</label>
+      <label>Savings your family could use ${v("li_sav",0)}</label>
+    </div>
+    <div class="calc-out" id="li_out"></div>
+    <h4>Term or permanent?</h4>
+    <ul><li><b>Term</b> covers a set number of years at the lowest cost. It fits most families protecting income while kids are young or a mortgage is unpaid.</li>
+    <li><b>Permanent</b> (whole or universal life) lasts for life and costs far more. It can make sense to pay estate taxes, provide for a lifelong dependent, or fund a business buyout. Get a second opinion before buying one.</li></ul>
+    <h4>Owner and beneficiaries</h4>
+    <ul><li>Name a primary and a backup beneficiary on every policy.</li>
+    <li>Don't name minor children directly. Insurers can't pay a minor, and a court may have to step in. Ask an attorney about a trust or custodian.</li>
+    <li>For a large estate, ask an estate attorney whether a trust should own the policy so the payout stays out of your taxable estate.</li></ul>
+    <h4>Other coverage to review</h4><ul>${extras.map(e=>`<li>${e}</li>`).join("")}</ul>
+    <h4>Questions to ask your agent</h4>
+    <ol><li>Can you quote term coverage for the amount above, from more than one company?</li>
+    <li>What's the yearly cost for 20 and 30 year terms?</li>
+    <li>Can the term policy be converted to permanent later without a new medical exam?</li>
+    <li>If you recommend permanent coverage, what's the commission, and why is it better than term plus investing the difference?</li>
+    <li>Who is listed as owner and beneficiary on each policy I have now?</li></ol>
+    <button class="btn primary small" id="li_copy">Copy summary for my agent</button> <span id="li_copied" class="kit-note"></span>
+    <p class="kit-note">This is a planning estimate, not a quote or a recommendation of any policy. Your agent will confirm the right amount and type.</p>`;
+}
+function calcLife(){
+  const g = id=>Math.max(0,+(document.getElementById(id)||{}).value||0);
+  const need = g("li_inc")*g("li_yrs")+g("li_debt")+g("li_edu")+g("li_fin");
+  const gap = Math.max(0, need-g("li_have")-g("li_sav"));
+  const gapR = Math.min(need, Math.round(gap/10000)*10000);
+  const out = document.getElementById("li_out");
+  if(out) out.innerHTML = `<div><span>Total need</span><b>${money(need)}</b></div><div><span>Your estimated gap</span><b>${money(gapR)}</b></div>`;
+  return {need,gap:gapR};
+}
+function lifeSummary(){
+  const g = id=>+(document.getElementById(id)||{}).value||0;
+  const r = calcLife();
+  return `Insurance planning summary (prepared with Taxentric Solutions' Wealth Playbook)
+Income to replace: ${money(g("li_inc"))} a year for ${g("li_yrs")} years
+Debts: ${money(g("li_debt"))} | College: ${money(g("li_edu"))} | Final expenses: ${money(g("li_fin"))}
+Existing coverage: ${money(g("li_have"))} | Savings available: ${money(g("li_sav"))}
+Estimated total need: ${money(r.need)}
+Estimated coverage gap: ${money(r.gap)}
+
+Please quote term coverage for the gap (20 and 30 year terms), from more than one company if possible.
+Please confirm the owner and primary/backup beneficiaries on all my current policies.`;
+}
+
+function kitDocs(p, matchIds){
+  const ga = answers.state==="GA";
+  const st = answers.state&&DATA.states[answers.state];
+  const recIds = matchIds.filter(id=>RECORDS[id]);
+  const recItem = id=>{const s=DATA.strategies.find(x=>x.id===id);return `<li><b>${esc(s.name)}</b><ul>${RECORDS[id].map(r=>`<li>${esc(r)}</li>`).join("")}</ul></li>`;};
+  const recs = recIds.length?recIds.slice(0,5).map(recItem).join("")+(recIds.length>5?`</ul><details class="law"><summary>Records for ${recIds.length-5} more strategies</summary><ul class="recs">${recIds.slice(5).map(recItem).join("")}</ul></details><ul class="recs">`:""):"";
+  return `
+    <p>Strategies only hold up if the paperwork is there. Here's what every family should have, and the records the IRS expects for the strategies that fit you.</p>
+    <h4>Every adult should have</h4>
+    <ul>
+      <li><b>A financial power of attorney.</b> Names who handles your money if you can't. ${ga?`Georgia has a free official form: ${link("gaPOA")}. Follow the form's signing instructions (witness and notary) exactly.`:`Many states publish a free official ("statutory") form. Search for "${esc(st?st.name:"your state")} statutory power of attorney" on your state's .gov site.`}</li>
+      <li><b>A health care directive.</b> Names who makes medical decisions and records your wishes. ${ga?`Free Georgia form: ${link("gaAD")}. Follow its witness instructions exactly.`:`Most states publish a free official form on a .gov site.`}</li>
+      <li><b>Updated beneficiaries</b> on every 401(k), IRA, life insurance policy, and bank account (ask your bank about "payable on death"). These pass outside your will, so they must be current.</li>
+      <li><b>A will.</b> Says who gets what, and ${p.kids_under_18?"names a guardian for your children. With minor kids, this matters most of all.":"who settles your estate."} <span class="pill-warn">Needs an attorney</span></li>
+      ${p.estate_concern?`<li><b>A trust,</b> if you want to avoid probate, protect a child's inheritance, or plan for a large estate. <span class="pill-warn">Needs an attorney</span></li>`:""}
+      ${p.has_business>=1?`<li><b>Business documents:</b> an operating agreement or bylaws, and a buy-sell agreement if you have partners. <span class="pill-warn">Needs an attorney</span></li>`:""}
+      <li><b>A family "where is everything" list:</b> accounts, policies, passwords plan, and who your advisers are. Store it somewhere safe and tell someone where it is.</li>
+    </ul>
+    ${recs?`<h4>Records to keep for your strategies</h4><ul class="recs">${recs}</ul><p class="kit-note">Taxentric can help you set these up so they're ready if the IRS ever asks.</p>`:""}
+    <h4>Free or low-cost legal help</h4>
+    <ul class="links">${ga?`<li>${link("atlLegal")}</li><li>${link("gaLegal")}</li>`:""}<li>${link("lawhelp")}</li><li>Check your job benefits: many employers offer a prepaid legal plan that covers wills and powers of attorney.</li></ul>
+    <p class="kit-note">This checklist is general information, not legal advice. Official state forms are optional; an attorney can tailor documents to your family.</p>`;
+}
+
+function renderKits(p, matchIds){
+  const kits = [
+    ["invest","📊","Investment checklist","The order to save in, and where to hold what",kitInvest(p,matchIds)],
+    ["ins","🛡️","Insurance summary for your agent","How much coverage you need, and what to ask",kitInsurance(p)],
+    ["docs","📁","Family documents checklist","Free state forms, what needs an attorney, and records to keep",kitDocs(p,matchIds)]
+  ];
+  return `<div class="section-title">Your Action Kits <small>Take these with you, even if you never call us</small></div>
+    ${kits.map(k=>`<article class="scard kit" id="kit-${k[0]}"><button class="shead"><div class="meta"><span class="cat">${k[1]} Action Kit</span></div><h3>${k[2]}</h3><p>${k[3]}</p><span class="more">Open kit ›</span></button><div class="sbody">${k[4]}</div></article>`).join("")}`;
+}
+function bindKits(){
+  ["li_inc","li_yrs","li_debt","li_edu","li_fin","li_have","li_sav"].forEach(id=>{const e=document.getElementById(id);if(e)e.oninput=calcLife;});
+  calcLife();
+  const b = document.getElementById("li_copy");
+  if(b) b.onclick = async()=>{const m=document.getElementById("li_copied");try{await navigator.clipboard.writeText(lifeSummary());m.textContent="Copied. Paste it into an email or text to your agent.";}catch(e){m.textContent="Couldn't copy here. Use Print or save as PDF instead.";}};
+}
+
+const EJ_KEY="tertdNKSBb52NULGv",EJ_SVC="service_c0emmbq",EJ_TPL="template_6stryys";
+try{emailjs.init(EJ_KEY)}catch(e){}
+function resultsText(match,topN,book){
+  const a=answers, st=a.state&&DATA.states[a.state], L=[];
+  const has=(k,v)=>(a[k]||[]).includes(v);
+  L.push("YOUR WEALTH PLAYBOOK","");
+  L.push("ABOUT YOU");
+  L.push("• State: "+(st?st.name:"Outside the U.S."));
+  L.push("• Age: "+(AGE[a.age]||["-"])[0]);
+  L.push("• Household income: "+(INCOME[a.income]||["-"])[0]);
+  L.push("• Business: "+(a.biz==="yes"?"Yes"+(a.entity?" ("+((QUESTIONS.find(q=>q.id==="entity").opts.find(o=>o.v===a.entity)||{}).l||"")+")":"")+(a.profit!==undefined&&PROFIT[a.profit]?", profit "+PROFIT[a.profit][0]:""):a.biz==="soon"?"Planning to start one":"No"));
+  L.push("• Children: "+({minor:"At least one under 18",adult:"All 18 or older",no:"None"}[a.kids]||"-"));
+  L.push("• Owns: "+((a.property||[]).map(v=>(QUESTIONS.find(q=>q.id==="property").opts.find(o=>o.v===v)||{}).l).join(", ")||"-"));
+  L.push("• Has: "+((a.money||[]).map(v=>(QUESTIONS.find(q=>q.id==="money").opts.find(o=>o.v===v)||{}).l).join(", ")||"-"));
+  L.push("• Gives to charity: "+({yes:"Regularly",some:"Sometimes",no:"Not really"}[a.charity]||"-")+" | Selling something big: "+({yes:"Yes",maybe:"Maybe",no:"No"}[a.sell]||"-")+" | Legacy a priority: "+({yes:"Yes",some:"Somewhat",no:"Not right now"}[a.legacy]||"-"),"");
+  if(topN.length){L.push("START HERE: YOUR STRONGEST MATCHES");topN.forEach((x,i)=>L.push((i+1)+". "+x.s.name+" ("+RISK[x.s.risk_level].label+")","   "+x.s.one_liner));L.push("");}
+  const rest=match.filter(x=>!topN.includes(x));
+  if(rest.length){L.push("MORE STRATEGIES THAT COULD FIT");rest.forEach(x=>L.push("• "+x.s.name+" ("+RISK[x.s.risk_level].label+(x.f<1?", possible fit":"")+")"));L.push("");}
+  const steps=[...document.querySelectorAll("#kit-invest .kit-steps li b")].map(b=>b.textContent.replace(/\.$/,""));
+  if(steps.length){L.push("YOUR SAVINGS ORDER");steps.forEach((s,i)=>L.push((i+1)+". "+s));L.push("");}
+  const g=id=>+(document.getElementById(id)||{}).value||0;
+  if(document.getElementById("li_inc")){const r=calcLife();L.push("LIFE INSURANCE ESTIMATE","• Estimated total need: "+money(r.need),"• Estimated coverage gap: "+money(r.gap),"• Based on: "+money(g("li_inc"))+"/yr for "+g("li_yrs")+" years, debts "+money(g("li_debt"))+", college "+money(g("li_edu"))+", existing coverage "+money(g("li_have")),"");}
+  L.push("NEXT STEP","Book your free 30-minute strategy call: "+BOOK_URL,"");
+  L.push("Education only, not tax, legal, investment, or insurance advice. Figures reflect 2026 rules as of "+DATA.verified+".");
+  return L.join("\n");
+}
+function sendResults(match,topN,book){
+  const em=document.getElementById("em"), msg=document.getElementById("emMsg"), b=document.getElementById("emSend");
+  if(!em.value||!em.checkValidity()){msg.className="emmsg err";msg.textContent="Please enter a valid email address.";em.focus();return;}
+  if(typeof emailjs==="undefined"){msg.className="emmsg err";msg.textContent="Email isn't available right now. Please use Print or save as PDF.";return;}
+  b.disabled=true;b.textContent="Sending...";msg.textContent="";
+  emailjs.send(EJ_SVC,EJ_TPL,{to_email:"support@taxentric.com",cc_email:em.value,from_email:em.value,subject:"Your Wealth Playbook results",estimate_body:resultsText(match,topN,book)})
+   .then(()=>{b.textContent="Sent";msg.className="emmsg ok";msg.textContent="Sent! Check your inbox (and spam folder) for your copy.";})
+   .catch(err=>{b.disabled=false;b.textContent="Send my copy";msg.className="emmsg err";msg.textContent="Something went wrong sending your results. Please try again, or use Print or save as PDF.";console.error(err);});
+}
+function renderResults(){
+  const p = profile();
+  const scored = DATA.strategies.map(s=>({s,f:score(s,p)}));
+  const order = {green:0,yellow:1,red:2};
+  const spec = s=>Object.keys((s.who_it_fits&&s.who_it_fits.criteria)||{}).length;
+  const match = scored.filter(x=>x.f>0).sort((a,b)=>(b.f-a.f)||(spec(b.s)-spec(a.s))||(order[a.s.risk_level]-order[b.s.risk_level]));
+  const topN = match.filter(x=>x.f===1&&x.s.risk_level!=="red").slice(0,5);
+  const rest = match.filter(x=>!topN.includes(x));
+  const other = scored.filter(x=>x.f===0);
+  const cats = [...new Set(match.map(x=>x.s.category))];
+  const shown = filter==="all"?match:match.filter(x=>x.s.category===filter);
+  const st = answers.state&&DATA.states[answers.state];
+  const stateBox = st?`<div class="state-box"><b>Living in ${esc(st.name)}</b>${esc(st.income_tax&&st.income_tax.plain||"")}${(st.notable||[]).length?" "+esc(st.notable[0]):""}<div style="font-size:13px;color:var(--muted);margin-top:6px">State rules changed a lot in 2026 and can change again. We'll confirm the details for your state on your call.</div></div>`:"";
+  const top = (topN.length?topN:match).slice(0,5).map(x=>x.s.name);
+  const book = BOOK_URL+"?a1="+encodeURIComponent("Wealth Playbook results. Interested in: "+top.join("; "));
+  app.innerHTML = `
+    <div class="summary">
+      <h2>${match.length} strategies could work for you</h2>
+      <p>Tap any strategy to see how it works, what it could save, and the law behind it. "Possible fit" means it depends on details we didn't ask about.</p>
+      ${stateBox}
+      <div class="tools"><button class="btn ghost small" id="redo">Change my answers</button><button class="btn ghost small" id="toEmail">Email me a copy</button><button class="btn ghost small" id="print">Print or save as PDF</button></div>
+    </div>
+    <div class="legend"><span><span class="badge green">Standard & safe</span> well-established</span><span><span class="badge yellow">Needs good records</span> IRS looks closely</span><span><span class="badge red">High scrutiny</span> expert help only</span></div>
+    <div class="chips"><button class="chip ${filter==="all"?"on":""}" data-c="all">All (${match.length})</button>${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-c="${c}">${CATS[c].icon} ${CATS[c].label}</button>`).join("")}</div>
+    ${filter==="all"&&topN.length?`<div class="section-title">⭐ Start here <small>Your strongest matches</small></div>${topN.map(x=>card(x.s,x.f)).join("")}<div class="section-title">More strategies that could fit</div>`:""}
+    <div id="list">${(filter==="all"?rest:shown).map(x=>card(x.s,x.f)).join("")||'<p class="empty">No matches in this group.</p>'}</div>
+    ${renderKits(p, match.map(x=>x.s.id))}
+    <div class="emailbox" id="emailbox"><h2>📧 Email me my results</h2><p>Get your strategies and Action Kit numbers in your inbox. We'll send a copy to you and to Taxentric so we're ready if you book a call.</p>
+      <div class="emrow"><input type="email" id="em" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button class="btn primary" id="emSend">Send my copy</button></div>
+      <div class="emmsg" id="emMsg" role="status"></div></div>
+    <div class="cta-big"><h2>Turn these into real savings</h2><p>Every strategy has rules, deadlines, and paperwork. In a free 30-minute call, we'll look at your situation and pick the ones worth doing first.</p><a href="${book}" target="_blank" rel="noopener">Book my free call</a></div>
+    ${(DATA.redFlags||[]).length?`<div class="section-title">Watch out: deals to avoid <small>Promoted as "rich people tricks," but the IRS targets them</small></div><p class="kit-note" style="margin:0 0 6px">Tap any deal to see what promoters claim and why it backfires.</p>${DATA.redFlags.map(f=>`<details class="flag"><summary>⚠️ ${esc(f.name)}</summary><div class="flag-body"><p class="claim"><b>What promoters say:</b> ${esc(f.what_promoters_claim)}</p><p><b>The problem:</b> ${esc(f.why_its_risky)}</p>${(f.legal_sources||[]).length?`<details class="law"><summary>See the law</summary>${f.legal_sources.map(l=>`<div class="src"><span class="t">${TYPE_LABEL[l.type]||esc(l.type)}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.cite)}</a>`:esc(l.cite)}<div>${esc(l.plain)}</div></div>`).join("")}</details>`:""}</div></details>`).join("")}`:""}
+    ${other.length?`<div class="section-title">Other strategies <small>Not a fit based on your answers, but good to know</small></div><details class="law"><summary>Show ${other.length} more</summary>${other.map(x=>card(x.s,0)).join("")}</details>`:""}
+  `;
+  const bar = document.getElementById("ctabar"); bar.hidden=false;
+  document.getElementById("ctabtn").href = book;
+  app.querySelectorAll(".shead").forEach(h=>h.onclick=()=>{const c=h.parentElement;c.classList.toggle("open");h.setAttribute("aria-expanded",c.classList.contains("open"));const o=c.classList.contains("open"),k=c.classList.contains("kit");h.querySelector(".more").textContent=o?(k?"Close kit ‹":"Show less ‹"):(k?"Open kit ›":"Show me how ›");});
+  app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filter=c.dataset.c;renderResults();});
+  bindKits();
+  document.getElementById("toEmail").onclick=()=>{toEl(document.getElementById("emailbox"));setTimeout(()=>document.getElementById("em").focus(),400);};
+  document.getElementById("emSend").onclick=()=>sendResults(match,topN,book);
+  document.getElementById("redo").onclick=()=>{step=0;filter="all";renderStep();toTop(0);};
+  document.getElementById("print").onclick=()=>{app.querySelectorAll(".scard").forEach(c=>c.classList.add("open"));setTimeout(()=>{try{window.print();}catch(e){}},100);};
+}
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+app.innerHTML = '<p class="empty">Loading strategies...</p>';
+fetch("data.json?v=20261201").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("verified").textContent=DATA.verified;renderStep();})
+  .catch(()=>{app.innerHTML='<p class="empty">Sorry, the strategies did not load. Please refresh the page.</p>';});
+</script>
+<script>
+/* Embedded on taxentric.com: report height to the parent page and ask it to scroll */
+(function(){
+if(window.parent===window||location.hostname!=="referrals.taxentric.com")return;
+document.documentElement.classList.add("tx-embed");
+var last=0;
+function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(Math.abs(h-last)>1){last=h;parent.postMessage({tx:"height",h:h},"*")}}
+window.TXscroll=function(y){parent.postMessage({tx:"scroll",y:Math.max(0,y||0)},"*")};
+window.addEventListener("load",send);if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);setInterval(send,800);send();
+})();
+</script>
+</body>
+</html>
