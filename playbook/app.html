@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Wealth Playbook | Taxentric Solutions</title>
-<meta name="description" content="The Wealth Playbook: the tax strategies wealthy families use, explained in plain English. Free, about 3 minutes.">
+<title>The Tax Playbook | Taxentric Solutions</title>
+<meta name="description" content="The Tax Playbook: smart, legal ways to lower your taxes, explained in plain English. Free, about 3 minutes.">
 <link rel="icon" href="https://referrals.taxentric.com/favicon.ico" sizes="any">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,8 +142,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <h1>The Wealth Playbook</h1>
-  <p>The tax moves wealthy families and business owners use every year, explained in plain English. Answer a few questions and see which ones could work for you.</p>
+  <h1>The Tax Playbook</h1>
+  <p>Smart, legal ways to lower your taxes, explained in plain English. Answer a few questions and see which strategies could work for you.</p>
   <div class="pill-row"><span class="pill">Free</span><span class="pill">About 3 minutes</span><span class="pill">Backed by the tax code</span><span class="pill">Updated for 2026</span></div>
 </div></header>
 
@@ -212,7 +212,7 @@ const QUESTIONS = [
     {v:"none",l:"None of these",x:true}]},
   {id:"charity",type:"one",title:"Do you give to charity or your place of worship?",opts:[{v:"yes",l:"Yes, regularly"},{v:"some",l:"Sometimes"},{v:"no",l:"Not really"}]},
   {id:"sell",type:"one",title:"Are you planning to sell something big in the next few years?",help:"Like a business, a property, or investments that have grown a lot.",opts:[{v:"yes",l:"Yes"},{v:"maybe",l:"Maybe"},{v:"no",l:"No"}]},
-  {id:"legacy",type:"one",title:"Is leaving money to your family a priority for you?",help:"Passing on wealth, helping kids or grandkids, or planning your estate.",opts:[{v:"yes",l:"Yes"},{v:"some",l:"Somewhat"},{v:"no",l:"Not right now"}]}
+  {id:"legacy",type:"one",title:"Is leaving money to your family a priority for you?",help:"Passing money on, helping kids or grandkids, or planning your estate.",opts:[{v:"yes",l:"Yes"},{v:"some",l:"Somewhat"},{v:"no",l:"Not right now"}]}
 ];
 
 function toTop(y){y=y||0;if(window.TXscroll)TXscroll(y);else scrollTo({top:y,behavior:"smooth"});}
@@ -333,7 +333,7 @@ function card(s,fit){
     </button>
     <div class="sbody">
       <h4>How it works</h4><ol>${(s.how_it_works||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
-      ${s.wealthy_practice?`<h4>How the wealthy use it</h4><p>${esc(s.wealthy_practice)}</p>`:""}
+      ${s.wealthy_practice?`<h4>How people use it</h4><p>${esc(s.wealthy_practice)}</p>`:""}
       <h4>Who it's for</h4><p>${esc(s.who_it_fits&&s.who_it_fits.plain)}</p>
       <h4>What it could save</h4><p>${esc(s.savings_estimate&&s.savings_estimate.plain)}</p>
       ${s.savings_estimate&&s.savings_estimate.example?`<div class="example"><b>Example:</b> ${esc(s.savings_estimate.example)}</div>`:""}
@@ -479,7 +479,7 @@ function calcLife(){
 function lifeSummary(){
   const g = id=>+(document.getElementById(id)||{}).value||0;
   const r = calcLife();
-  return `Insurance planning summary (prepared with Taxentric Solutions' Wealth Playbook)
+  return `Insurance planning summary (prepared with Taxentric Solutions' Tax Playbook)
 Income to replace: ${money(g("li_inc"))} a year for ${g("li_yrs")} years
 Debts: ${money(g("li_debt"))} | College: ${money(g("li_edu"))} | Final expenses: ${money(g("li_fin"))}
 Existing coverage: ${money(g("li_have"))} | Savings available: ${money(g("li_sav"))}
@@ -535,7 +535,7 @@ try{emailjs.init(EJ_KEY)}catch(e){}
 function resultsText(match,topN,book){
   const a=answers, st=a.state&&DATA.states[a.state], L=[];
   const has=(k,v)=>(a[k]||[]).includes(v);
-  L.push("YOUR WEALTH PLAYBOOK","");
+  L.push("YOUR TAX PLAYBOOK","");
   L.push("ABOUT YOU");
   L.push("• State: "+(st?st.name:"Outside the U.S."));
   L.push("• Age: "+(AGE[a.age]||["-"])[0]);
@@ -561,7 +561,7 @@ function sendResults(match,topN,book){
   if(!em.value||!em.checkValidity()){msg.className="emmsg err";msg.textContent="Please enter a valid email address.";em.focus();return;}
   if(typeof emailjs==="undefined"){msg.className="emmsg err";msg.textContent="Email isn't available right now. Please use Print or save as PDF.";return;}
   b.disabled=true;b.textContent="Sending...";msg.textContent="";
-  emailjs.send(EJ_SVC,EJ_TPL,{to_email:"support@taxentric.com",cc_email:em.value,from_email:em.value,subject:"Your Wealth Playbook results",estimate_body:resultsText(match,topN,book)})
+  emailjs.send(EJ_SVC,EJ_TPL,{to_email:"support@taxentric.com",cc_email:em.value,from_email:em.value,subject:"Your Tax Playbook results",estimate_body:resultsText(match,topN,book)})
    .then(()=>{b.textContent="Sent";msg.className="emmsg ok";msg.textContent="Sent! Check your inbox (and spam folder) for your copy.";})
    .catch(err=>{b.disabled=false;b.textContent="Send my copy";msg.className="emmsg err";msg.textContent="Something went wrong sending your results. Please try again, or use Print or save as PDF.";console.error(err);});
 }
@@ -579,7 +579,7 @@ function renderResults(){
   const st = answers.state&&DATA.states[answers.state];
   const stateBox = st?`<div class="state-box"><b>Living in ${esc(st.name)}</b>${esc(st.income_tax&&st.income_tax.plain||"")}${(st.notable||[]).length?" "+esc(st.notable[0]):""}<div style="font-size:13px;color:var(--muted);margin-top:6px">State rules changed a lot in 2026 and can change again. We'll confirm the details for your state on your call.</div></div>`:"";
   const top = (topN.length?topN:match).slice(0,5).map(x=>x.s.name);
-  const book = BOOK_URL+"?a1="+encodeURIComponent("Wealth Playbook results. Interested in: "+top.join("; "));
+  const book = BOOK_URL+"?a1="+encodeURIComponent("Tax Playbook results. Interested in: "+top.join("; "));
   app.innerHTML = `
     <div class="summary">
       <h2>${match.length} strategies could work for you</h2>
@@ -596,7 +596,7 @@ function renderResults(){
       <div class="emrow"><input type="email" id="em" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button class="btn primary" id="emSend">Send my copy</button></div>
       <div class="emmsg" id="emMsg" role="status"></div></div>
     <div class="cta-big"><h2>Turn these into real savings</h2><p>Every strategy has rules, deadlines, and paperwork. In a free 30-minute call, we'll look at your situation and pick the ones worth doing first.</p><a href="${book}" target="_blank" rel="noopener">Book my free call</a></div>
-    ${(DATA.redFlags||[]).length?`<div class="section-title">Watch out: deals to avoid <small>Promoted as "rich people tricks," but the IRS targets them</small></div><p class="kit-note" style="margin:0 0 6px">Tap any deal to see what promoters claim and why it backfires.</p>${DATA.redFlags.map(f=>`<details class="flag"><summary>⚠️ ${esc(f.name)}</summary><div class="flag-body"><p class="claim"><b>What promoters say:</b> ${esc(f.what_promoters_claim)}</p><p><b>The problem:</b> ${esc(f.why_its_risky)}</p>${(f.legal_sources||[]).length?`<details class="law"><summary>See the law</summary>${f.legal_sources.map(l=>`<div class="src"><span class="t">${TYPE_LABEL[l.type]||esc(l.type)}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.cite)}</a>`:esc(l.cite)}<div>${esc(l.plain)}</div></div>`).join("")}</details>`:""}</div></details>`).join("")}`:""}
+    ${(DATA.redFlags||[]).length?`<div class="section-title">Watch out: deals to avoid <small>Sold as clever tax "hacks," but the IRS targets them</small></div><p class="kit-note" style="margin:0 0 6px">Tap any deal to see what promoters claim and why it backfires.</p>${DATA.redFlags.map(f=>`<details class="flag"><summary>⚠️ ${esc(f.name)}</summary><div class="flag-body"><p class="claim"><b>What promoters say:</b> ${esc(f.what_promoters_claim)}</p><p><b>The problem:</b> ${esc(f.why_its_risky)}</p>${(f.legal_sources||[]).length?`<details class="law"><summary>See the law</summary>${f.legal_sources.map(l=>`<div class="src"><span class="t">${TYPE_LABEL[l.type]||esc(l.type)}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.cite)}</a>`:esc(l.cite)}<div>${esc(l.plain)}</div></div>`).join("")}</details>`:""}</div></details>`).join("")}`:""}
     ${other.length?`<div class="section-title">Other strategies <small>Not a fit based on your answers, but good to know</small></div><details class="law"><summary>Show ${other.length} more</summary>${other.map(x=>card(x.s,0)).join("")}</details>`:""}
   `;
   const bar = document.getElementById("ctabar"); bar.hidden=false;
@@ -612,7 +612,7 @@ function renderResults(){
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 app.innerHTML = '<p class="empty">Loading strategies...</p>';
-fetch("data.json?v=20261201").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("verified").textContent=DATA.verified;renderStep();})
+fetch("data.json?v=20261201b").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("verified").textContent=DATA.verified;renderStep();})
   .catch(()=>{app.innerHTML='<p class="empty">Sorry, the strategies did not load. Please refresh the page.</p>';});
 </script>
 <script>

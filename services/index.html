@@ -45,7 +45,12 @@
   }
   .services h2{ font-size:2.4rem; font-weight:800; margin:0 0 .9rem; line-height:1.2; }
   @media (min-width:768px){ .services h2{ font-size:2.9rem; } }
-  .services .sub{ max-width:40rem; margin:0 auto 2.5rem; color:var(--ink-muted); font-size:1.2rem; line-height:1.6; }
+  .services .sub{ max-width:40rem; margin:0 auto 1.5rem; color:var(--ink-muted); font-size:1.2rem; line-height:1.6; }
+  .points{ list-style:none; padding:0; margin:0 auto 2.75rem; display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; max-width:56rem; }
+  .points li{ display:flex; align-items:center; gap:.5rem; background:#fff; border:1px solid #F2E4C5; border-radius:9999px; padding:.6rem 1.1rem; font-size:1rem; color:var(--ink); line-height:1.35; text-align:left; }
+  .points li:before{ content:"\2713"; flex:0 0 22px; height:22px; border-radius:50%; background:linear-gradient(135deg,var(--orange),var(--red)); color:#fff; font-size:13px; font-weight:800; display:grid; place-items:center; }
+  .points b{ font-weight:700; }
+  @media (max-width:600px){ .points{ flex-direction:column; align-items:stretch; } .points li{ border-radius:14px; } }
 
   .grid{ display:grid; grid-template-columns:1fr; gap:1.25rem; text-align:left; }
   @media (min-width:640px){ .grid{ grid-template-columns:repeat(2,1fr); } }
@@ -114,7 +119,12 @@
   <div class="wrap">
     <span class="eyebrow">Our Services</span>
     <h1 class="title">Everything we do, <span class="brand-gradient-text">in one place</span></h1>
-    <p class="sub">Pick a service to see what's included and what it costs. Every service is 100% online, and you'll see your price before we start.</p>
+    <p class="sub">Taxentric Solutions is a fully virtual tax and bookkeeping firm. We help individuals, families, business owners, and nonprofits file their taxes, keep their books, start a business, and deal with the IRS.</p>
+    <ul class="points">
+      <li><span><b>See your price first.</b> No surprise bills.</span></li>
+      <li><span><b>Everything online.</b> Work with us from anywhere in the U.S.</span></li>
+      <li><span><b>Real people.</b> Questions get answered by our team, in plain English.</span></li>
+    </ul>
 
     <div class="grid">
 
