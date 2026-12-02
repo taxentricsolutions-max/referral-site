@@ -393,6 +393,7 @@ const RECORDS = {
   "donate-appreciated-stock":["The charity's written acknowledgment","Records of the shares' purchase date and cost"],
   "donor-advised-fund-bunching":["The fund sponsor's contribution acknowledgment letter"],
   "qualified-charitable-distribution":["Confirmation the IRA paid the charity directly","The charity's written acknowledgment"],
+  "private-foundation-second-career":["IRS approval letter and a Form 990-PF every year","A written pay policy, comparable pay data, and board minutes approving your salary","A log of the work you do for the foundation"],
   "annual-exclusion-and-lifetime-gifting":["A record of each gift (date, amount, who)","Form 709 for any year a gift to one person passes the annual limit"],
   "529-superfunding-and-roth-rollover":["Form 709 with the five-year election if you superfund","Records of withdrawals and the expenses they paid"],
   "trump-accounts-for-children":["Form 4547 to elect the account and the $1,000 deposit","Records of contributions from each source"],
@@ -623,7 +624,7 @@ function renderResults(){
 }
 
 app.innerHTML = '<p class="empty">Loading strategies...</p>';
-fetch("data.json?v=20261201b").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("verified").textContent=DATA.verified;
+fetch("data.json?v=20261202").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("verified").textContent=DATA.verified;
   const m=location.hash.match(/^#print=(.+)$/);
   if(m){try{const s=JSON.parse(atob(decodeURIComponent(m[1])));answers=s.a||{};step=999;renderResults();
     Object.entries(s.li||{}).forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v;});if(typeof calcLife==="function")calcLife();
