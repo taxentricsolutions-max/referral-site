@@ -358,7 +358,7 @@ try{emailjs.init(EJ_KEY)}catch(e){}
 function send(b){var em=document.getElementById("em"),er=document.getElementById("emErr");
  if(!em.value||!em.checkValidity()){er.textContent="Please enter a valid email address.";er.classList.add("v");em.focus();return}er.classList.remove("v");
  b.disabled=true;b.textContent="Sending...";
- emailjs.send(EJ_SVC,EJ_TPL,{to_email:"support@taxentric.com",cc_email:em.value,from_email:em.value,estimate_body:body.join("\n")})
+ emailjs.send(EJ_SVC,EJ_TPL,{to_email:"support@taxentric.com",cc_email:em.value,from_email:em.value,subject:"Your Taxentric Fee Estimate",intro:"Thank you for using the Taxentric fee estimator.\nHere's a summary of your estimate:",outro:"This is an estimate only. Final pricing is confirmed once we review your documents. Our team will follow up within 24 hours through your client portal. If you have any questions, contact us at support@taxentric.com.",estimate_body:body.join("\n")})
  .then(function(){barEl.style.width="100%";stepEl.innerHTML='<div class="head"><h2>Your estimate is on its way!</h2><p class="sub">Check your inbox for a copy. One quick question so we can point you to the right place:</p></div><button type="button" class="send bg fr" id="mNew">I\'m a new client. Sign me up</button><button type="button" class="ghost fr" id="mOld">I\'m already a client</button>';fit()})
  .catch(function(err){b.disabled=false;b.textContent="Email me my estimate";er.textContent="Something went wrong sending your estimate. Please try again.";er.classList.add("v");console.error(err)})}
 function goTop(u){try{window.top.location.href=u}catch(e){window.open(u,"_blank","noopener")}}

@@ -568,7 +568,7 @@ function sendResults(match,topN,book){
   if(!em.value||!em.checkValidity()){msg.className="emmsg err";msg.textContent="Please enter a valid email address.";em.focus();return;}
   if(typeof emailjs==="undefined"){msg.className="emmsg err";msg.textContent="Email isn't available right now. Please use Print or save as PDF.";return;}
   b.disabled=true;b.textContent="Sending...";msg.textContent="";
-  emailjs.send(EJ_SVC,EJ_TPL,{to_email:"support@taxentric.com",cc_email:em.value,from_email:em.value,subject:"Your Tax Playbook results",estimate_body:resultsText(match,topN,book)})
+  emailjs.send(EJ_SVC,EJ_TPL,{to_email:"support@taxentric.com",cc_email:em.value,from_email:em.value,subject:"Your Tax Playbook results",intro:"Thanks for using The Tax Playbook from Taxentric Solutions. Here's a copy of your results to keep.",outro:"Questions about any of these strategies? Just reply to this email or contact us at support@taxentric.com.\n\nWarm regards,\nYannick\nTaxentric Solutions",estimate_body:resultsText(match,topN,book)})
    .then(()=>{b.textContent="Sent";msg.className="emmsg ok";msg.textContent="Sent! Check your inbox (and spam folder) for your copy.";})
    .catch(err=>{b.disabled=false;b.textContent="Send my copy";msg.className="emmsg err";msg.textContent="Something went wrong sending your results. Please try again, or use Print or save as PDF.";console.error(err);});
 }
